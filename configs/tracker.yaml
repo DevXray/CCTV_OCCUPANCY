@@ -1,0 +1,10 @@
+# PHASE 2 - ByteTrack (implementasi sendiri, beroperasi pada deteksi tersimpan). Nilai awal = default umum ByteTrack/Ultralytics.
+tracker: bytetrack
+track_high_thresh: 0.25   # deteksi 'tinggi' (tahap asosiasi 1)
+track_low_thresh: 0.10    # deteksi 'rendah' (tahap asosiasi 2)
+new_track_thresh: 0.25    # skor minimum untuk melahirkan track baru
+track_buffer: 30          # frame track 'lost' dipertahankan (~2,5 dtk pada 12 FPS)
+match_thresh: 0.8         # jarak IoU maksimum (1-IoU) tahap 1
+low_match_thresh: 0.5     # jarak IoU maksimum tahap 2
+unconfirmed_match_thresh: 0.7
+min_track_len: 3          # tracklet lebih pendek dibuang dari keluaran

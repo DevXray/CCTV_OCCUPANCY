@@ -1,0 +1,12 @@
+# PHASE 1 - YOLO26 person detection (pretrained COCO, tanpa training)
+models:
+  yolo26n: yolo26n.pt     # alternatif ringan
+  yolo26s: yolo26s.pt     # kandidat model utama
+class_id: 0               # person
+imgsz: 640
+conf_store: 0.10          # confidence terendah yang DISIMPAN (agar tracker bisa memakai deteksi skor rendah)
+conf_report: 0.25         # titik operasi baseline untuk laporan deteksi
+iou_match: 0.5            # IoU untuk mencocokkan prediksi dengan GT / antar model
+batch_size: 8
+device: auto              # auto | cpu | cuda:0 (CPU = baseline)
+models_dir: models/detector

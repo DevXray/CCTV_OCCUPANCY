@@ -1,0 +1,15 @@
+# ===== CCTV Occupancy - konfigurasi utama (PHASE 0) =====
+input:
+  video: data/input/set1.mp4
+
+doors:
+  path: configs/doors.json         # satu-satunya sumber koordinat pintu
+  reference_frame_index: 1101      # frame tanpa orang, semua pintu tertutup (anotasi)
+  preview_scale: 2.0
+
+validation:
+  line_zone_tol_px: 15             # garis ambang harus dekat dengan batas zona (peringatan bila lebih jauh)
+  max_zone_overlap: 0.2            # tumpang tindih corridor/inside maksimum (peringatan)
+
+paths:
+  output_dir: outputs

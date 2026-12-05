@@ -1,0 +1,9 @@
+opencv-python>=4.9      # versi BIASA (bukan -headless): annotator memakai jendela GUI
+numpy>=1.26
+PyYAML>=6.0
+scipy>=1.11             # ByteTrack: asosiasi (linear_sum_assignment)
+psutil>=5.9             # catatan CPU/RAM
+pandas>=2.0             # dashboard
+streamlit>=1.35         # dashboard (opsional; versi HTML statis tidak butuh)
+ultralytics>=8.4        # YOLO26 (hanya untuk --stage detect)
+tqdm

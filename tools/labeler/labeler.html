@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelabelan GT Deteksi Orang</title>
+  <link rel="stylesheet" href="labeler.css">
+</head>
+<body>
+  <header id="topbar">
+    <h1>Pelabelan GT deteksi orang</h1>
+    <div id="progress" aria-live="polite"></div>
+    <label class="field">Mode
+      <select id="mode" title="Buta: proposal model disembunyikan agar tidak membiaskan evaluasi">
+        <option value="blind">Buta (disarankan)</option>
+        <option value="assisted">Bantuan (proposal tampil)</option>
+      </select>
+    </label>
+    <button id="btn-export" class="primary" title="Unduh detection_gt.csv dan detection_gt_frames.csv">Ekspor CSV</button>
+    <button id="btn-save-json" title="Unduh progres sebagai JSON (cadangan)">Simpan progres</button>
+    <label class="btn" title="Muat progres JSON">Muat progres<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+    <button id="btn-reset" class="danger">Reset</button>
+    <span id="saved" class="muted"></span>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div class="filters">
+        <select id="flt-stratum" aria-label="Filter strata"><option value="">Semua strata</option></select>
+        <select id="flt-status" aria-label="Filter status">
+          <option value="">Semua status</option>
+          <option value="pending">Pending</option>
+          <option value="done">Selesai</option>
+        </select>
+      </div>
+      <button id="btn-next-pending">Berikutnya yang pending</button>
+      <div id="strata-stats" class="muted"></div>
+      <ul id="frame-list"></ul>
+    </aside>
+
+    <section id="center">
+      <div id="toolbar">
+        <button id="tool-draw" class="tool active" title="Gambar kotak (D)">Gambar (D)</button>
+        <button id="tool-select" class="tool" title="Pilih / geser / ubah ukuran (V)">Pilih (V)</button>
+        <button id="btn-undo" title="Ctrl+Z">Undo</button>
+        <button id="btn-redo" title="Ctrl+Y">Redo</button>
+        <button id="btn-reveal" title="Tampilkan proposal model yang belum tercakup kotak Anda (R)">Tinjau proposal (R)</button>
+        <button id="btn-doors" title="Tampilkan/sembunyikan poligon pintu (G)">Pintu (G)</button>
+        <button id="btn-zoom-out" title="-">&minus;</button>
+        <button id="btn-zoom-in" title="+">+</button>
+        <button id="btn-prev" title="Frame sebelumnya (P)">&larr;</button>
+        <button id="btn-next" title="Frame berikutnya (N)">&rarr;</button>
+        <button id="btn-done" class="primary" title="Tandai selesai dan lanjut (Enter)">Selesai &amp; lanjut (Enter)</button>
+      </div>
+      <div id="howto"></div>
+      <div id="frame-info" class="muted"></div>
+      <div id="stage-wrap"><canvas id="stage" width="854" height="480"></canvas></div>
+      <div id="message" role="status"></div>
+    </section>
+
+    <aside id="panel">
+      <h2>Kotak terpilih</h2>
+      <div id="sel-box"></div>
+      <h2>Kotak pada frame ini</h2>
+      <ul id="box-list"></ul>
+      <h2>Panduan</h2>
+      <ul class="guide">
+        <li>Beri kotak pada <b>setiap orang</b> yang terlihat: dari kepala sampai kaki bagian yang terlihat.</li>
+        <li>Terpotong tepi frame: kotak sampai tepi, atribut <b>terpotong</b>.</li>
+        <li>Tertutup sebagian (pintu, lemari): kotak <b>hanya bagian yang terlihat</b>, atribut <b>tertutup</b>.</li>
+        <li>Terlalu kecil/kabur, atau &lt;&plusmn;20% tubuh terlihat dan Anda ragu: label <b>ignore</b>.</li>
+        <li>Bayangan, panel kaca, foto di dinding, benda: <b>bukan orang</b>, jangan diberi kotak.</li>
+        <li>Frame tanpa orang: tekan Enter dan konfirmasi (dihitung sebagai frame kosong).</li>
+        <li><b>Mode buta:</b> beri label dulu tanpa proposal, lalu tekan R untuk memeriksa orang yang terlewat.</li>
+      </ul>
+      <h2>Pintasan</h2>
+      <p class="keys">D gambar &middot; V pilih &middot; Del hapus &middot; I person/ignore &middot; O tertutup &middot; T terpotong &middot; S kecil
+        &middot; R proposal &middot; A terima proposal di bawah kursor &middot; Shift+A terima semua &middot; Enter selesai
+        &middot; N/P frame &middot; G pintu &middot; +/- zoom &middot; Ctrl+Z/Y undo/redo &middot; klik-kanan hapus &middot; klik-ganda terima proposal</p>
+    </aside>
+  </main>
+
+  <script src="labeler_data.js"></script>
+  <script src="labeler_core.js"></script>
+  <script src="labeler_ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+{
+  "source_video": "data/input/set1.mp4",
+  "frame_width": 854,
+  "frame_height": 480,
+  "reference_frame_index": 1101,
+  "doors": [
+    {
+      "door_id": "D1",
+      "room_id": "ROOM_01",
+      "visibility": "limited",
+      "enabled": true,
+      "threshold_line": [
+        [
+          230,
+          414
+        ],
+        [
+          212,
+          480
+        ]
+      ],
+      "corridor_zone": [
+        [
+          230.0,
+          414.0
+        ],
+        [
+          283.0,
+          413.0
+        ],
+        [
+          275.0,
+          480.0
+        ],
+        [
+          212.0,
+          480.0
+        ]
+      ],
+      "inside_zone": [
+        [
+          176.0,
+          120.0
+        ],
+        [
+          116.0,
+          200.0
+        ],
+        [
+          195.0,
+          479.0
+        ],
+        [
+          216.0,
+          479.0
+        ],
+        [
+          232.0,
+          430.0
+        ]
+      ],
+      "room_name": null,
+      "validated": true,
+      "validated_at": "2026-11-22T01:16:38",
+      "geometry_source": "annotator",
+      "notes": [
+        "Kandidat dari inspeksi visual (L2 pada inventaris). Daun pintu jelas; ambang bawah terpotong tepi frame, hanya +-70 px dekat sudut (230,414) yang terlihat.",
+        "Orang yang melewati sisi dekat pintu memiliki titik kaki di bawah frame (bbox terpotong): anchor bottom-center tidak andal di sana.",
+        "Pada set1.mp4 pintu ini tertutup di awal, terbuka sekitar 22:55-23:43, tertutup lagi di akhir. Geometri dianotasi pada kondisi tertutup.",
+        "Pada track Fase 2 sebelumnya, kemunculan/hilangnya track terkonsentrasi di pintu ini dan track terpecah di sekitarnya (conf 0,2-0,5).",
+        "inside_zone diganti dengan outline pintu hasil penandaan merah pengguna pada frame_1101 (garis lurus, 4-5 titik); threshold_line/corridor_zone TIDAK diubah. Perlu validasi ulang pengguna.",
+        "corridor_zone D1 direvisi pengguna (garis merah pada door_preview_1.png): segi empat lurus di depan ambang, x 212-283, y 413-480. Perlu validasi ulang pengguna.",
+        "Geometri dinyatakan benar oleh pengguna (validated). enabled tetap false sampai pengguna mengaktifkan.",
+        "enabled=true atas permintaan pengguna (D1 dan D3 harus bisa mendeteksi objek keluar/masuk)."
+      ]
+    },
+    {
+      "door_id": "D2",
+      "room_id": "ROOM_02",
+      "visibility": "partial_occlusion",
+      "enabled": true,
+      "threshold_line": [
+        [
+          482.0,
+          129.0
+        ],
+        [
+          502.0,
+          129.0
+        ]
+      ],
+      "corridor_zone": [
+        [
+          482.0,
+          129.0
+        ],
+        [
+          502.0,
+          129.0
+        ],
+        [
+          458.0,
+          185.0
+        ],
+        [
+          445.0,
+          185.0
+        ],
+        [
+          445.0,
+          170.0
+        ],
+        [
+          458.0,
+          155.0
+        ]
+      ],
+      "inside_zone": [
+        [
+          488.0,
+          3.0
+        ],
+        [
+          497.0,
+          5.0
+        ],
+        [
+          507.0,
+          24.0
+        ],
+        [
+          502.0,
+          129.0
+        ],
+        [
+          482.0,
+          129.0
+        ]
+      ],
+      "room_name": null,
+      "validated": true,
+      "validated_at": "2026-12-03T00:55:04",
+      "geometry_source": "annotator",
+      "notes": [
+        "Dikonfirmasi pengguna sebagai pintu (R4, dinding kanan bagian jauh).",
+        "Bagian bawah daun pintu terpotong tepi atas lemari (y +-130): ambang dan lantai di depannya TIDAK terlihat. Menurut inspeksi visual ini juga partial_occlusion (bukan hanya D4).",
+        "threshold_line dan corridor_zone sengaja null: tidak ada garis yang dapat dibuktikan. Tidak dapat divalidasi/diaktifkan sebagaimana adanya.",
+        "inside_zone = hanya bagian pintu yang terlihat. Orang yang menghilang di balik lemari TIDAK boleh dianggap masuk kamar.",
+        "Pada track Fase 2 (set1.mp4): 1 track lahir dan 0 mati dalam 30 px dari struktur ini.",
+        "inside_zone diganti dengan outline pintu hasil penandaan merah pengguna pada frame_1101 (garis lurus, 4-5 titik); threshold_line/corridor_zone TIDAK diubah. Perlu validasi ulang pengguna.",
+        "Pengguna mengonfirmasi struktur ini adalah pintu, tetapi validated tetap false: threshold_line dan corridor_zone belum ada (aturan proyek: geometri harus lengkap).",
+        "Konfirmasi pengguna: corridor_zone (dan ambang) tidak dapat dipakai karena area di depan pintu tertutup lemari. Dibiarkan null; hanya inside_zone (bagian pintu yang terlihat) yang dipertahankan.",
+        "Geometri D2 divalidasi pengguna pada 2026-12-03: threshold_line mengikuti tepi bawah inside_zone (482,129)-(502,129), corridor_zone mengikuti sisi kiri lemari menuju lantai lorong. D2 diaktifkan atas permintaan pengguna pada 2026-12-03; karena partial_occlusion, hasilnya perlu dilaporkan terpisah."
+      ]
+    },
+    {
+      "door_id": "D3",
+      "room_id": "ROOM_03",
+      "visibility": "limited",
+      "enabled": true,
+      "threshold_line": [
+        [
+          272.0,
+          242.0
+        ],
+        [
+          284.0,
+          199.0
+        ]
+      ],
+      "corridor_zone": [
+        [
+          284.0,
+          199.0
+        ],
+        [
+          318.0,
+          198.0
+        ],
+        [
+          318.0,
+          242.0
+        ],
+        [
+          272.0,
+          242.0
+        ]
+      ],
+      "inside_zone": [
+        [
+          270.0,
+          3.0
+        ],
+        [
+          252.0,
+          20.0
+        ],
+        [
+          272.0,
+          242.0
+        ],
+        [
+          284.0,
+          199.0
+        ]
+      ],
+      "room_name": null,
+      "validated": true,
+      "validated_at": "2026-11-22T01:16:38",
+      "geometry_source": "annotator",
+      "notes": [
+        "Kandidat dari inspeksi visual (L4). Lebar pintu hanya +-14 px dan orang tampak kecil: deteksi dan tracking diragukan.",
+        "Ada keset hitam di lantai depan pintu (x 271-316, y 204-235); zona koridor melewati keset itu.",
+        "Pada track Fase 2 (set1.mp4) tidak ada track lahir/mati di sekitar pintu ini: mungkin jarang dipakai atau terlalu kecil untuk dilacak.",
+        "inside_zone diganti dengan outline pintu hasil penandaan merah pengguna pada frame_1101 (garis lurus, 4-5 titik); threshold_line/corridor_zone TIDAK diubah. Perlu validasi ulang pengguna.",
+        "Perbaikan tumpang tindih: threshold_line dipindah ke sisi bawah outline pintu (272,242)-(284,199) dan corridor_zone dimulai dari garis itu (mencakup keset), sehingga tidak lagi menimpa inside_zone. Perlu validasi ulang pengguna.",
+        "Geometri dinyatakan benar oleh pengguna (validated). enabled tetap false sampai pengguna mengaktifkan.",
+        "enabled=true atas permintaan pengguna (D1 dan D3 harus bisa mendeteksi objek keluar/masuk)."
+      ]
+    },
+    {
+      "door_id": "D4",
+      "room_id": "ROOM_04",
+      "visibility": "partial_occlusion",
+      "enabled": true,
+      "threshold_line": [
+        [
+          465,
+          130
+        ],
+        [
+          482,
+          130
+        ]
+      ],
+      "corridor_zone": [
+        [
+          425,
+          125
+        ],
+        [
+          484,
+          131
+        ],
+        [
+          470,
+          190
+        ],
+        [
+          425,
+          200
+        ]
+      ],
+      "inside_zone": [
+        [
+          468.0,
+          0.0
+        ],
+        [
+          482.0,
+          0.0
+        ],
+        [
+          477.0,
+          129.0
+        ],
+        [
+          465.0,
+          129.0
+        ]
+      ],
+      "room_name": null,
+      "validated": true,
+      "validated_at": null,
+      "geometry_source": "annotator",
+      "notes": [
+        "Dikonfirmasi pengguna sebagai pintu R3 (dinding kanan bagian jauh); geometri inside_zone dipindahkan dari struktur kandidat R3.",
+        "Bagian bawah pintu tertutup lemari dan batas atas bidang terlihat menyentuh tepi frame; ambang pintu serta lantai di depannya tidak dapat dipastikan dari preview.",
+        "threshold_line dan corridor_zone sengaja null. Pintu belum dapat divalidasi atau diaktifkan sampai ambang dan zona koridor terlihat serta dianotasi dengan benar.",
+        "Poligon inside_zone hanya mewakili bagian pintu R3 yang terlihat, bukan keseluruhan area pintu.",
+        "Bukti track Fase 2: 1 track lahir dan 2 track mati dalam radius 30 px dari struktur R3; ini hanya petunjuk lokasi, bukan bukti lintasan masuk/keluar.",
+        "inside_zone diganti dengan outline pintu hasil penandaan merah pengguna pada frame_1101 (garis lurus, 4-5 titik); threshold_line/corridor_zone TIDAK diubah. Perlu validasi ulang pengguna.",
+        "Pengguna mengonfirmasi struktur ini adalah pintu, tetapi validated tetap false: threshold_line dan corridor_zone belum ada (aturan proyek: geometri harus lengkap).",
+        "Konfirmasi pengguna: corridor_zone (dan ambang) tidak dapat dipakai karena area di depan pintu tertutup lemari. Dibiarkan null; hanya inside_zone (bagian pintu yang terlihat) yang dipertahankan.",
+        "Atas permintaan pengguna (penghuni keluar-masuk lewat pintu ini), D4 DIAKTIFKAN. Geometri USULAN dari lintasan terlihat pada 3 event ground truth (3:03.8 IN, 3:40.0 OUT, 4:36.8 IN): threshold_line = tepi bawah bidang pintu terlihat (y=130, x 465-482), corridor_zone = lantai di sisi kiri lemari menuju pintu. Lantai di depan pintu tertutup lemari, jadi IN/OUT dihitung secara INFERENSI (track menghilang/muncul di mulut pintu). Dilaporkan terpisah dari D1/D3. validated=true karena pengguna meminta aktivasi; geometri perlu dicek pengguna pada preview."
+      ]
+    }
+  ],
+  "unassigned_structures": [
+    {
+      "label": "L3 BUKAN PINTU",
+      "polygon": [
+        [
+          246,
+          28
+        ],
+        [
+          263,
+          218
+        ],
+        [
+          250,
+          261
+        ],
+        [
+          228,
+          50
+        ]
+      ],
+      "polygon_approx": false,
+      "reason": "Dikoreksi pengguna: bukan pintu (panel kaca). 0 track lahir/mati di sekitarnya."
+    },
+    {
+      "label": "L1 BUKAN PINTU",
+      "polygon": [
+        [
+          90,
+          233
+        ],
+        [
+          13,
+          363
+        ],
+        [
+          62,
+          480
+        ],
+        [
+          162,
+          480
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dikonfirmasi pengguna: bukan pintu. (Catatan awal: Pintu/panel besar kiri-bawah: ambang di luar frame; 0 track lahir/mati di sampel.)"
+    },
+    {
+      "label": "L5/L6 BUKAN PINTU",
+      "polygon": [
+        [
+          286,
+          0
+        ],
+        [
+          307,
+          0
+        ],
+        [
+          307,
+          115
+        ],
+        [
+          288,
+          112
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dikonfirmasi pengguna: bukan pintu. (Catatan awal: Dua struktur sempit jauh di dinding kiri (lebar <=15 px). 7 lahir/5 mati di dekatnya, tetapi ambigu dengan ujung koridor yang terbuka.)"
+    },
+    {
+      "label": "R2 BUKAN PINTU",
+      "polygon": [
+        [
+          589,
+          119
+        ],
+        [
+          605,
+          126
+        ],
+        [
+          603,
+          141
+        ],
+        [
+          590,
+          140
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dikonfirmasi pengguna: bukan pintu. (Catatan awal: Hanya sudut kecil terlihat di balik lemari dan kantong.)"
+    },
+    {
+      "label": "R1 BUKAN PINTU",
+      "polygon": [
+        [
+          542,
+          60
+        ],
+        [
+          573,
+          96
+        ],
+        [
+          569,
+          138
+        ],
+        [
+          536,
+          131
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dikoreksi pengguna: struktur di lokasi yang sebelumnya keliru diberi anotasi D4 (R1) bukan pintu; jangan dipakai sebagai zona pintu."
+    }
+  ],
+  "version": 1,
+  "notes": [
+    "Semua geometri adalah KANDIDAT dari inspeksi visual pada frame referensi; belum divalidasi pengguna. Semua pintu tetap nonaktif.",
+    "Pemetaan ID pintu ke struktur fisik: D1=L2, D2=R4, D3=L4, D4=R3. room_name sengaja null dan diisi manual oleh pengguna.",
+    "Konfirmasi pengguna: L3 bukan pintu; struktur lama R1 yang sebelumnya keliru diberi label D4 juga bukan pintu; R3 adalah pintu dan sekarang dipetakan sebagai D4.",
+    "D2 (R4) dan D4 (R3) sama-sama memiliki bagian bawah tertutup lemari; keduanya partial_occlusion. Ambang dan corridor_zone tetap null sampai dapat dianotasi secara visual.",
+    "set1.mp4 adalah gabungan segmen rekaman dengan lompatan waktu nyata; kontinuitas tracking/occupancy antarsegmen tidak dijamin.",
+    "Bukti track Fase 2 (set1.mp4, tracklet >=10 obs; lahir/mati dalam 30 px dari struktur): L2:16/15, L5/L6:7/5, R3:1/2, R4:1/0, L1/L3/L4/R1:0/0.",
+    "Inside_zone D1-D4 diperbarui dari penandaan merah pengguna (frame_1101_clean.png). Pemetaan: proyek D1=anotasi D1, D2(R4)=anotasi D4, D3(L4)=anotasi D2, D4(R3)=anotasi D3. Semua pintu tetap validated=false, enabled=false.",
+    "Konfirmasi pengguna: D1-D4 adalah pintu; struktur lain (L1, L3, L5/L6, R1, R2) bukan pintu. validated=true hanya untuk D1 dan D3 (geometri lengkap); D2 dan D4 belum bisa divalidasi karena tanpa threshold_line/corridor_zone. Semua pintu enabled=false.",
+    "D2 dan D4: tanpa corridor_zone karena tertutup lemari (konfirmasi pengguna). Konsekuensi: tidak dapat divalidasi/diaktifkan di bawah aturan geometri-lengkap saat ini; kejadian masuk/keluar lewat D2 dan D4 tidak dapat dihitung dari garis ambang.",
+    "D1 dan D3 diaktifkan (enabled=true) atas permintaan pengguna; D2 dan D4 tetap nonaktif.",
+    "D4 diaktifkan (inferensi di mulut pintu) atas permintaan pengguna; geometri usulan dari 3 event GT, jadi D4 TIDAK dapat dievaluasi secara adil dengan GT yang sama."
+  ]
+}

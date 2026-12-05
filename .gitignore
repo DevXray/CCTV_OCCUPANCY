@@ -1,0 +1,38 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# CCTV source data and generated outputs
+data/*
+!data/ground_truth/
+data/ground_truth/*
+!data/ground_truth/crossing_gt_TEMPLATE.csv
+videos/
+outputs/
+database/*.db
+database/*.db-*
+database/*.sqlite*
+
+# Downloaded detector weights and generated arrays
+*.pt
+*.npz
+
+# JavaScript test dependencies
+node_modules/
+
+# OS/editor-generated files
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

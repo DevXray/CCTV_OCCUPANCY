@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelabelan Perlintasan Pintu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2933;background:#f4f5f7}
+.top{background:#fff;border-bottom:1px solid #d9dee4;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0}.muted{color:#52606d;font-size:12px}
+.main{display:flex;gap:16px;padding:16px;align-items:flex-start;flex-wrap:wrap}
+.left{flex:1 1 640px;min-width:320px}.right{flex:0 0 360px;max-width:100%}
+.stage{position:relative;background:#000;border-radius:8px;overflow:hidden}
+.stage video{display:block;width:100%;height:auto}.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button,select,input{font:inherit}button{border:1px solid #cbd2d9;background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{background:#eef1f4}button.on{background:#004ac6;color:#fff;border-color:#004ac6}
+.b-in{background:#2f9e5b;color:#fff;border-color:#2f9e5b;font-weight:600}.b-out{background:#d64545;color:#fff;border-color:#d64545;font-weight:600}
+.b-nc{background:#8795a1;color:#fff;border-color:#8795a1}.b-unc{background:#d99100;color:#fff;border-color:#d99100}.b-seg{background:#6b4fbb;color:#fff;border-color:#6b4fbb}
+.tl{position:relative;height:26px;background:#e3e8ee;border-radius:6px;cursor:pointer;margin:6px 0}
+.tl .m{position:absolute;top:2px;width:3px;height:22px;border-radius:2px}.tl .cur{position:absolute;top:0;width:2px;height:26px;background:#111}
+.tl .sg{position:absolute;top:0;width:2px;height:26px;background:#6b4fbb}
+.card{background:#fff;border:1px solid #d9dee4;border-radius:8px;padding:10px;margin-bottom:12px}
+.card h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:#52606d}
+table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;background:#eef1f4;padding:4px 6px}td{padding:3px 6px;border-top:1px solid #eef1f4}
+tr.cl{cursor:pointer}tr.cl:hover{background:#f4f8ff}.tag{display:inline-block;border-radius:9px;padding:0 8px;color:#fff;font-size:11px}
+.IN{background:#2f9e5b}.OUT{background:#d64545}.NO_CROSSING{background:#8795a1}.UNCERTAIN{background:#d99100}
+.kbd{display:inline-block;border:1px solid #cbd2d9;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:11px monospace;background:#fafbfc}
+.warn{background:#fff7e0;border:1px solid #f0c75e;border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:12px}
+.big{font:600 20px monospace}.drop{border:2px dashed #9aa5b1;border-radius:8px;padding:28px;text-align:center;background:#fff}
+.hid{display:none}.toast{position:fixed;right:16px;bottom:16px;background:#1f2933;color:#fff;padding:8px 12px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:.95}
+</style></head><body>
+<div class="top"><h1>Pelabelan Perlintasan Pintu</h1><span class="muted" id="fileinfo">Belum ada video</span>
+<span style="flex:1"></span><button id="btnOpen">Buka video…</button><input type="file" id="file" accept="video/*" class="hid">
+<button id="btnImport">Impor CSV…</button><input type="file" id="fileCsv" accept=".csv,text/csv" class="hid">
+<button id="btnExport" class="on">Ekspor crossing_gt.csv</button></div>
+<div class="main"><div class="left">
+<div class="warn"><b>Cara melabeli:</b> tonton SELURUH video. Setiap orang yang melewati pintu D1 atau D3, tekan arahnya tepat saat melewati ambang.
+<b>IN</b> = dari koridor masuk ke kamar; <b>OUT</b> = keluar dari kamar ke koridor; <b>NO_CROSSING</b> = hanya lewat di depan pintu; <b>UNCERTAIN</b> = tidak bisa dipastikan.
+Jangan melabeli hanya pada detik yang diprediksi sistem. Prediksi disembunyikan agar tidak membiaskan label.</div>
+<div id="dropzone" class="drop">Pilih <b>set1.mp4</b> dengan tombol "Buka video…" atau seret berkasnya ke sini.<br><span class="muted">Video dibuka lokal di browser; tidak ada yang diunggah.</span></div>
+<div class="stage hid" id="stage"><video id="vid" playsinline preload="auto"></video><canvas id="ov"></canvas></div>
+<div class="tl hid" id="tl"></div>
+<div class="bar hid" id="ctl">
+<button id="bBack5">«5s</button><button id="bBack1">‹1s</button><button id="bFrm-">‹ frame</button><button id="bPlay" class="on">▶ / ❚❚</button><button id="bFrm+">frame ›</button><button id="bFwd1">1s›</button><button id="bFwd5">5s»</button>
+<span class="muted">Kecepatan</span><select id="spd"><option>0.5</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select>
+<span class="big" id="clock">00:00:00.0</span><span class="muted" id="frameno">frame 0</span>
+<button id="bOv">Zona pintu: tampil</button></div>
+<div class="bar hid" id="lab">
+<span class="muted">Pintu</span><span id="doorBtns"></span>
+<span class="muted">Jumlah orang</span><input id="cnt" type="number" min="1" value="1" style="width:56px">
+<button class="b-in" id="bIN">IN</button><button class="b-out" id="bOUT">OUT</button><button class="b-nc" id="bNC">NO_CROSSING</button><button class="b-unc" id="bUNC">UNCERTAIN</button>
+<button class="b-seg" id="bSEG">Batas segmen</button><button id="bUndo">Urungkan</button></div>
+<div class="muted hid" id="keys"><span class="kbd">Spasi</span> putar/jeda · <span class="kbd">←</span><span class="kbd">→</span> 1 frame · <span class="kbd">Shift</span>+panah 1 dtk · <span class="kbd">Alt</span>+panah 5 dtk · <span class="kbd">[</span><span class="kbd">]</span> kecepatan ·
+<span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> pilih pintu · <span class="kbd">I</span> IN · <span class="kbd">O</span> OUT · <span class="kbd">N</span> NO_CROSSING · <span class="kbd">U</span> UNCERTAIN · <span class="kbd">B</span> batas segmen · <span class="kbd">Z</span> urungkan · <span class="kbd">G</span> zona</div>
+</div><div class="right">
+<div class="card"><h2>Ringkasan</h2><div id="summary" class="muted">Belum ada label.</div></div>
+<div class="card"><h2>Label (<span id="nlab">0</span>)</h2><div style="max-height:360px;overflow:auto"><table><thead><tr><th>Waktu</th><th>Pintu</th><th>Arah</th><th>n</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card"><h2>Batas segmen rekaman</h2><div id="segs" class="muted">Belum ada. Tekan <span class="kbd">B</span> saat jam OSD melompat.</div>
+<div class="muted" style="margin-top:6px">Salin ke <code>configs/crossing.yaml</code>: <code id="segyaml">segment_breaks_frames: []</code></div></div>
+<div class="card"><h2>Prediksi sistem (untuk tinjauan)</h2><div class="muted">Tampilkan HANYA setelah selesai melabeli seluruh video.</div>
+<button id="bPred" style="margin-top:6px">Tampilkan prediksi…</button><div id="predinfo" class="muted"></div></div>
+</div></div><div class="toast" id="toast"></div>
+<script>
+// CORE-START (fungsi murni; diuji dengan node)
+var DIRS = ['IN','OUT','NO_CROSSING','UNCERTAIN'];
+function pad(n, w){ n = String(n); while (n.length < w) n = '0' + n; return n; }
+function fmtTs(sec){ sec = Math.max(0, sec); var t = Math.round(sec * 10) / 10; var h = Math.floor(t / 3600); var m = Math.floor((t % 3600) / 60); var s = t - h * 3600 - m * 60; var si = Math.floor(s + 1e-9); var d = Math.round((s - si) * 10); if (d === 10){ si += 1; d = 0; } return pad(h,2) + ':' + pad(m,2) + ':' + pad(si,2) + '.' + d; }
+function parseTs(str){ var p = String(str).trim().split(':'); var t = 0; for (var i = 0; i < p.length; i++) t = t * 60 + parseFloat(p[i]); return t; }
+function sortLabels(a){ return a.slice().sort(function(x, y){ return x.t - y.t || (x.door < y.door ? -1 : 1); }); }
+function labelsToCsv(labels){ var out = ['timestamp,door_id,ground_truth_direction,person_count']; sortLabels(labels).forEach(function(l){ out.push(fmtTs(l.t) + ',' + l.door + ',' + l.dir + ',' + l.n); }); return out.join('\n') + '\n'; }
+function csvToLabels(text){ var lines = text.replace(/\r/g, '').split('\n').filter(function(x){ return x.trim(); }); if (!lines.length) return []; var head = lines[0].split(',').map(function(x){ return x.trim(); });
+  var it = head.indexOf('timestamp'), id = head.indexOf('door_id'), ig = head.indexOf('ground_truth_direction'), ip = head.indexOf('person_count');
+  if (it < 0 || id < 0 || ig < 0) throw new Error('Kolom CSV tidak sesuai (timestamp, door_id, ground_truth_direction, person_count)');
+  var out = []; for (var i = 1; i < lines.length; i++){ var c = lines[i].split(','); var d = (c[ig] || '').trim().toUpperCase(); if (DIRS.indexOf(d) < 0) throw new Error('Baris ' + (i + 1) + ': arah tidak dikenal ' + d); out.push({ t: parseTs(c[it]), door: c[id].trim(), dir: d, n: ip >= 0 ? (parseInt(c[ip], 10) || 1) : 1 }); } return out; }
+function addLabel(labels, t, door, dir, n){ if (DIRS.indexOf(dir) < 0) throw new Error('arah tidak valid'); labels.push({ t: Math.round(t * 10) / 10, door: door, dir: dir, n: Math.max(1, n | 0 || 1) }); return labels; }
+function summarize(labels){ var s = {}; labels.forEach(function(l){ var k = l.door; s[k] = s[k] || { IN: 0, OUT: 0, NO_CROSSING: 0, UNCERTAIN: 0 }; s[k][l.dir] += l.n; }); return s; }
+function timeToFrame(pts, t, fps){ if (!pts || !pts.length) return Math.round(t * fps); var lo = 0, hi = pts.length - 1; while (lo < hi){ var mid = (lo + hi + 1) >> 1; if (pts[mid] <= t + 1e-6) lo = mid; else hi = mid - 1; } return lo; }
+function segFrames(segs, fps, pts){ return segs.map(function(t){ return timeToFrame(pts, t, fps); }).sort(function(a, b){ return a - b; }); }
+if (typeof module !== 'undefined') module.exports = { fmtTs: fmtTs, parseTs: parseTs, labelsToCsv: labelsToCsv, csvToLabels: csvToLabels, addLabel: addLabel, summarize: summarize, segFrames: segFrames, timeToFrame: timeToFrame, sortLabels: sortLabels };
+// CORE-END
+var CFG = /*CONFIG_JSON*/null;
+if (CFG){ (function(){
+var $ = function(id){ return document.getElementById(id); };
+var vid = $('vid'), ov = $('ov'), fps = CFG.fps, labels = [], segs = [], door = CFG.doors[0].id, showOv = true, key = null, undo = [];
+function toast(m){ var t = $('toast'); t.textContent = m; t.className = 'toast on'; setTimeout(function(){ t.className = 'toast'; }, 1600); }
+function save(){ if (key) try { localStorage.setItem(key, JSON.stringify({ labels: labels, segs: segs })); } catch (e) {} }
+function load(){ try { var s = JSON.parse(localStorage.getItem(key) || 'null'); if (s){ labels = s.labels || []; segs = s.segs || []; toast('Label tersimpan dimuat: ' + labels.length); } } catch (e) {} }
+function show(){ ['stage','tl','ctl','lab','keys'].forEach(function(i){ $(i).className = $(i).className.replace(' hid','').replace('hid','').trim(); }); $('dropzone').className = 'drop hid'; }
+function openFile(f){ if (!f) return; vid.src = URL.createObjectURL(f); key = 'crosslabel:' + f.name + ':' + f.size; $('fileinfo').textContent = f.name + ' (' + Math.round(f.size / 1e6) + ' MB)'; show(); load(); render(); }
+$('btnOpen').onclick = function(){ $('file').click(); }; $('file').onchange = function(e){ openFile(e.target.files[0]); };
+var dz = $('dropzone'); dz.ondragover = function(e){ e.preventDefault(); }; dz.ondrop = function(e){ e.preventDefault(); openFile(e.dataTransfer.files[0]); };
+$('btnImport').onclick = function(){ $('fileCsv').click(); };
+$('fileCsv').onchange = function(e){ var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(){ try { var imp = csvToLabels(r.result); labels = labels.concat(imp); save(); render(); toast('Diimpor: ' + imp.length + ' label'); } catch (er){ alert(er.message); } }; r.readAsText(f); };
+$('btnExport').onclick = function(){ var b = new Blob([labelsToCsv(labels)], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'crossing_gt.csv'; a.click(); toast('crossing_gt.csv diekspor (' + labels.length + ' baris)'); };
+function seek(t){ vid.currentTime = Math.max(0, Math.min(vid.duration || 1e9, t)); }
+function add(dir){ if (!vid.src) return; addLabel(labels, vid.currentTime, door, dir, parseInt($('cnt').value, 10) || 1); undo.push('l'); $('cnt').value = 1; save(); render(); toast(door + ' ' + dir + ' @ ' + fmtTs(vid.currentTime)); }
+function addSeg(){ if (!vid.src) return; segs.push(Math.round(vid.currentTime * 10) / 10); undo.push('s'); save(); render(); toast('Batas segmen @ ' + fmtTs(vid.currentTime)); }
+function doUndo(){ var k = undo.pop(); if (k === 'l') labels.pop(); else if (k === 's') segs.pop(); else return; save(); render(); }
+$('bIN').onclick = function(){ add('IN'); }; $('bOUT').onclick = function(){ add('OUT'); }; $('bNC').onclick = function(){ add('NO_CROSSING'); }; $('bUNC').onclick = function(){ add('UNCERTAIN'); };
+$('bSEG').onclick = addSeg; $('bUndo').onclick = doUndo;
+$('bPlay').onclick = function(){ vid.paused ? vid.play() : vid.pause(); };
+$('bBack5').onclick = function(){ seek(vid.currentTime - 5); }; $('bBack1').onclick = function(){ seek(vid.currentTime - 1); }; $('bFwd1').onclick = function(){ seek(vid.currentTime + 1); }; $('bFwd5').onclick = function(){ seek(vid.currentTime + 5); };
+$('bFrm-').onclick = function(){ vid.pause(); seek(vid.currentTime - 1 / fps); }; $('bFrm+').onclick = function(){ vid.pause(); seek(vid.currentTime + 1 / fps); };
+$('spd').onchange = function(){ vid.playbackRate = parseFloat($('spd').value); };
+$('bOv').onclick = function(){ showOv = !showOv; $('bOv').textContent = 'Zona pintu: ' + (showOv ? 'tampil' : 'sembunyi'); drawOv(); };
+$('bPred').onclick = function(){ if (!CFG.pred || !CFG.pred.length){ toast('Tidak ada prediksi tertanam'); return; } if (!confirm('Tampilkan prediksi sistem? Lakukan HANYA setelah selesai melabeli seluruh video.')) return; CFG.showPred = true; render(); };
+var dbtn = $('doorBtns'); CFG.doors.forEach(function(d, i){ var b = document.createElement('button'); b.textContent = d.id + (d.active ? '' : ' (nonaktif)'); b.setAttribute('data-id', d.id); b.title = 'tombol ' + (i + 1); b.onclick = function(){ door = d.id; render(); }; dbtn.appendChild(b); dbtn.appendChild(document.createTextNode(' ')); });
+function drawOv(){ var w = vid.videoWidth || CFG.w, h = vid.videoHeight || CFG.h; ov.width = w; ov.height = h; var g = ov.getContext('2d'); g.clearRect(0, 0, w, h); if (!showOv) return;
+  CFG.doors.forEach(function(d){ var sel = d.id === door; function poly(p, col, fill){ if (!p) return; g.beginPath(); p.forEach(function(q, i){ i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = col; g.lineWidth = sel ? 2 : 1; g.stroke(); }
+    poly(d.corridor, sel ? '#00d4ff' : '#4a90a4', sel ? 'rgba(0,212,255,.15)' : 'rgba(74,144,164,.08)'); poly(d.inside, sel ? '#ffd24d' : '#a08a3a', sel ? 'rgba(255,210,77,.22)' : 'rgba(160,138,58,.10)');
+    if (d.line){ g.beginPath(); g.moveTo(d.line[0][0], d.line[0][1]); g.lineTo(d.line[1][0], d.line[1][1]); g.strokeStyle = '#ff4d4d'; g.lineWidth = 2; g.stroke(); }
+    var c = d.inside ? d.inside[0] : [10, 10]; g.fillStyle = '#fff'; g.font = '14px sans-serif'; g.fillText(d.id, c[0], c[1] + 14); }); }
+function render(){ var t = vid.currentTime || 0; $('clock').textContent = fmtTs(t); $('frameno').textContent = 'frame ' + timeToFrame(CFG.pts, t, fps);
+  Array.prototype.forEach.call(dbtn.querySelectorAll('button'), function(b){ b.className = b.getAttribute('data-id') === door ? 'on' : ''; });
+  var tl = $('tl'), dur = vid.duration || 1, html = ''; sortLabels(labels).forEach(function(l){ html += '<div class="m ' + l.dir + '" style="left:' + (100 * l.t / dur) + '%"></div>'; }); segs.forEach(function(s){ html += '<div class="sg" style="left:' + (100 * s / dur) + '%"></div>'; });
+  if (CFG.showPred) CFG.pred.forEach(function(p){ html += '<div class="m" style="left:' + (100 * p.t / dur) + '%;top:20px;height:6px;background:#2b6cb0"></div>'; });
+  tl.innerHTML = html + '<div class="cur" style="left:' + (100 * t / dur) + '%"></div>';
+  var rows = ''; labels.map(function(l, i){ return { l: l, i: i }; }).sort(function(a, b){ return a.l.t - b.l.t; }).forEach(function(o){ rows += '<tr class="cl" data-t="' + o.l.t + '"><td>' + fmtTs(o.l.t) + '</td><td>' + o.l.door + '</td><td><span class="tag ' + o.l.dir + '">' + o.l.dir + '</span></td><td>' + o.l.n + '</td><td><a href="#" data-del="' + o.i + '">hapus</a></td></tr>'; });
+  $('rows').innerHTML = rows; $('nlab').textContent = labels.length;
+  var s = summarize(labels), sm = ''; Object.keys(s).sort().forEach(function(k){ sm += '<div><b>' + k + '</b>: IN ' + s[k].IN + ' · OUT ' + s[k].OUT + ' · NO_CROSSING ' + s[k].NO_CROSSING + ' · UNCERTAIN ' + s[k].UNCERTAIN + '</div>'; }); $('summary').innerHTML = sm || 'Belum ada label.';
+  $('segs').innerHTML = segs.length ? segs.map(function(x){ return fmtTs(x) + ' (frame ' + timeToFrame(CFG.pts, x, fps) + ')'; }).join('<br>') : 'Belum ada. Tekan <span class="kbd">B</span> saat jam OSD melompat.';
+  $('segyaml').textContent = 'segment_breaks_frames: [' + segFrames(segs, fps, CFG.pts).join(', ') + ']';
+  $('predinfo').textContent = CFG.showPred ? 'Garis biru kecil di linimasa = event prediksi sistem (' + CFG.pred.length + ').' : ''; }
+$('rows').onclick = function(e){ var del = e.target.getAttribute && e.target.getAttribute('data-del'); if (del !== null && del !== undefined){ e.preventDefault(); labels.splice(parseInt(del, 10), 1); save(); render(); return; } var tr = e.target.closest ? e.target.closest('tr') : null; if (tr) seek(parseFloat(tr.getAttribute('data-t')) - 1.5); };
+$('tl').onclick = function(e){ var r = $('tl').getBoundingClientRect(); seek((e.clientX - r.left) / r.width * (vid.duration || 0)); };
+vid.addEventListener('timeupdate', render); vid.addEventListener('seeked', render); vid.addEventListener('loadedmetadata', function(){ drawOv(); render(); });
+document.addEventListener('keydown', function(e){ var tg = (e.target.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'select' || tg === 'textarea') return; var k = e.key;
+  if (k === ' '){ e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowRight'){ e.preventDefault(); var dir = k === 'ArrowLeft' ? -1 : 1; var step = e.altKey ? 5 : (e.shiftKey ? 1 : 1 / fps); if (step === 1 / fps) vid.pause(); seek(vid.currentTime + dir * step); }
+  else if (k === '[' || k === ']'){ var o = $('spd'), i = o.selectedIndex + (k === ']' ? 1 : -1); if (i >= 0 && i < o.options.length){ o.selectedIndex = i; vid.playbackRate = parseFloat(o.value); } }
+  else if (k >= '1' && k <= '9' && CFG.doors[parseInt(k, 10) - 1]){ door = CFG.doors[parseInt(k, 10) - 1].id; drawOv(); render(); }
+  else if (k === 'i' || k === 'I') add('IN'); else if (k === 'o' || k === 'O') add('OUT'); else if (k === 'n' || k === 'N') add('NO_CROSSING'); else if (k === 'u' || k === 'U') add('UNCERTAIN');
+  else if (k === 'b' || k === 'B') addSeg(); else if (k === 'z' || k === 'Z') doUndo(); else if (k === 'g' || k === 'G') $('bOv').click(); });
+window.addEventListener('beforeunload', save);
+})(); }
+</script></body></html>

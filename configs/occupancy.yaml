@@ -1,0 +1,7 @@
+# PHASE 4 - Occupancy manager. initial_occupancy WAJIB diisi pengguna; nilai 0 di bawah hanyalah titik awal RELATIF.
+initial_occupancy:
+  ROOM_01: 0
+  ROOM_02: 0
+  ROOM_03: 0
+  ROOM_04: 0
+initial_set_by_user: true     # ubah ke true setelah pengguna mengisi nilai awal sebenarnya

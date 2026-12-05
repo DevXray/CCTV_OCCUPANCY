@@ -1,0 +1,231 @@
+{
+  "source_video": "set1.mp4",
+  "frame_width": 854,
+  "frame_height": 480,
+  "reference_frame_index": 1101,
+  "doors": [
+    {
+      "door_id": "D1",
+      "room_id": "ROOM_01",
+      "visibility": "limited",
+      "enabled": false,
+      "threshold_line": null,
+      "corridor_zone": null,
+      "inside_zone": [
+        [176, 114],
+        [230, 414],
+        [212, 480],
+        [167, 414],
+        [117, 198]
+      ],
+      "room_name": null,
+      "validated": false,
+      "validated_at": null,
+      "geometry_source": "candidate_visual_inspection",
+      "notes": [
+        "Hanya geometri pintu yang dipertahankan.",
+        "Ambang bawah terpotong tepi frame sehingga belum dapat divalidasi.",
+        "Tidak menggunakan corridor_zone."
+      ]
+    },
+    {
+      "door_id": "D2",
+      "room_id": "ROOM_02",
+      "visibility": "partial_occlusion",
+      "enabled": false,
+      "threshold_line": null,
+      "corridor_zone": null,
+      "inside_zone": [
+        [488, 0],
+        [507, 20],
+        [502, 130],
+        [484, 130]
+      ],
+      "room_name": null,
+      "validated": false,
+      "validated_at": null,
+      "geometry_source": "candidate_visual_inspection",
+      "notes": [
+        "Hanya bagian pintu yang terlihat dipertahankan.",
+        "Bagian bawah pintu tertutup lemari.",
+        "Ambang pintu tidak terlihat."
+      ]
+    },
+    {
+      "door_id": "D3",
+      "room_id": "ROOM_03",
+      "visibility": "limited",
+      "enabled": false,
+      "threshold_line": [
+        [267, 200],
+        [281, 193]
+      ],
+      "corridor_zone": null,
+      "inside_zone": [
+        [253, 19],
+        [270, 0],
+        [281, 193],
+        [267, 200]
+      ],
+      "room_name": null,
+      "validated": false,
+      "validated_at": null,
+      "geometry_source": "candidate_visual_inspection",
+      "notes": [
+        "Hanya geometri pintu yang dipertahankan.",
+        "Lebar pintu relatif kecil sehingga deteksi dan tracking perlu dievaluasi.",
+        "Tidak menggunakan corridor_zone."
+      ]
+    },
+    {
+      "door_id": "D4",
+      "room_id": "ROOM_04",
+      "visibility": "partial_occlusion",
+      "enabled": false,
+      "threshold_line": null,
+      "corridor_zone": null,
+      "inside_zone": [
+        [542, 60],
+        [573, 96],
+        [569, 138],
+        [536, 131]
+      ],
+      "room_name": null,
+      "validated": false,
+      "validated_at": null,
+      "geometry_source": "candidate_visual_inspection",
+      "notes": [
+        "Hanya bagian pintu yang terlihat dipertahankan.",
+        "Bagian bawah pintu tertutup lemari.",
+        "Ambang pintu tidak terlihat."
+      ]
+    }
+  ],
+  "unassigned_structures": [
+    {
+      "label": "L3 BUKAN PINTU",
+      "polygon": [
+        [
+          246,
+          28
+        ],
+        [
+          263,
+          218
+        ],
+        [
+          250,
+          261
+        ],
+        [
+          228,
+          50
+        ]
+      ],
+      "polygon_approx": false,
+      "reason": "Dikoreksi pengguna: bukan pintu (panel kaca). 0 track lahir/mati di sekitarnya."
+    },
+    {
+      "label": "L1?",
+      "polygon": [
+        [
+          90,
+          233
+        ],
+        [
+          13,
+          363
+        ],
+        [
+          62,
+          480
+        ],
+        [
+          162,
+          480
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Pintu/panel besar kiri-bawah: ambang di luar frame; 0 track lahir/mati di sampel."
+    },
+    {
+      "label": "L5/L6?",
+      "polygon": [
+        [
+          286,
+          0
+        ],
+        [
+          307,
+          0
+        ],
+        [
+          307,
+          115
+        ],
+        [
+          288,
+          112
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dua struktur sempit jauh di dinding kiri (lebar <=15 px). 7 lahir/5 mati di dekatnya, tetapi ambigu dengan ujung koridor yang terbuka."
+    },
+    {
+      "label": "R2?",
+      "polygon": [
+        [
+          589,
+          119
+        ],
+        [
+          605,
+          126
+        ],
+        [
+          603,
+          141
+        ],
+        [
+          590,
+          140
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Hanya sudut kecil terlihat di balik lemari dan kantong."
+    },
+    {
+      "label": "R3?",
+      "polygon": [
+        [
+          468,
+          0
+        ],
+        [
+          482,
+          0
+        ],
+        [
+          482,
+          130
+        ],
+        [
+          468,
+          130
+        ]
+      ],
+      "polygon_approx": true,
+      "reason": "Dinding kanan jauh; bagian bawah di balik lemari. 1 lahir/2 mati di dekatnya."
+    }
+  ],
+  "version": 1,
+  "notes": [
+    "Semua geometri adalah KANDIDAT dari inspeksi visual asisten pada frame referensi (pintu tertutup); belum divalidasi pengguna.",
+    "Pemetaan ke pintu fisik dan nama kamar (room_name) HARUS dikonfirmasi pengguna; room_name sengaja null.",
+    "Semua pintu enabled=false dan validated=false sampai pengguna memvalidasi lewat annotator.",
+    "set1.mp4 adalah gabungan segmen rekaman dengan lompatan waktu nyata; kontinuitas tracking/occupancy antarsegmen tidak dijamin.",
+    "Konfirmasi pengguna: D1 (L2), D3 (L4), D4 (R1) benar; L3 BUKAN pintu; R4 adalah pintu dan ditempatkan di slot D2.",
+    "D2 (R4) dan D4 (R1) sama-sama tertutup lemari pada sisi bawahnya: keduanya partial_occlusion dan dievaluasi TERPISAH.",
+    "Bukti track Fase 2 (set1.mp4, tracklet >=10 obs; lahir/mati dalam 30 px dari struktur): L2:16/15, L5/L6:7/5, R3:1/2, R4:1/0, L1/L3/L4/R1:0/0."
+  ]
+}

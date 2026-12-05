@@ -1,0 +1,19 @@
+# PHASE 3 - Doorway crossing. Semua nilai AWAL (belum dikalibrasi dengan ground truth perlintasan).
+anchor: bottom_center        # bottom_center | center (alternatif untuk uji sensitivitas)
+threshold_tol_px: 6          # |jarak ke garis ambang| <= nilai ini = state THRESHOLD
+approach_px: 60              # jarak ke garis ambang sisi koridor = state APPROACHING_DOOR
+line_margin_px: 12           # perpanjangan lateral segmen ambang yang masih dihitung sebagai perlintasan
+inside_margin_px: 25         # penyangga inside_zone (orang di dalam kamar tampak di luar poligon daun pintu)
+min_obs_before: 2            # observasi minimal sisi asal sebelum menyeberang
+min_obs_after: 2             # observasi minimal sisi tujuan setelah menyeberang
+max_gap_frames: 12           # celah observasi terbesar yang masih dianggap lintasan menerus
+cooldown_sec: 2.0            # event searah, pintu sama, track berbeda dalam jendela ini -> UNCERTAIN (kemungkinan duplikat/track terpecah)
+min_corridor_obs_no_crossing: 5   # NO_CROSSING hanya dicatat bila track >= nilai ini di corridor_zone
+fps: 12.056                  # fps video (probe set1.mp4); timestamp = frame_idx / fps (waktu relatif video)
+# Batas segmen rekaman (frame_idx) bila set1.mp4 gabungan beberapa segmen. KOSONG = belum diketahui.
+segment_breaks_frames: []
+gt_match_tolerance_sec: 3.0   # toleransi waktu pencocokan event prediksi vs ground truth
+# Pintu yang lantai/ambangnya tertutup perabot: track yang MENGHILANG di mulut pintu setelah mendekat dari koridor dihitung IN,
+# dan track yang MUNCUL di mulut pintu lalu berjalan ke koridor dihitung OUT (reason 'inferensi_*'). Ini INFERENSI, bukan perlintasan yang terlihat
+# utuh: laporkan terpisah. Pintu lain tetap UNCERTAIN pada kasus yang sama.
+infer_at_threshold_doors: [D4]
